@@ -1,20 +1,20 @@
-package Race;
+package stocks;
+
+import stocks.StockServer.Stock;
 
 public class Main {
+    public static void main(String[] args) {
+        StockServer server = new StockServer();
 
-	public static void main(String[] args){
-		Track track = new Track();
-		Racer racer1 = new Racer(10, track);
-		Racer racer2 = new Racer(2, track);
-		Racer racer3 = new Racer(3, track);
-		Racer racer4 = new Racer(7, track);
-		Thread t1 = new Thread(racer1);
-		Thread t2 = new Thread(racer2);
-		Thread t3 = new Thread(racer3);
-		Thread t4 = new Thread(racer4);
-		t1.start();
-		t2.start();
-		t3.start();
-		t4.start();
-	}
+        StockReaderThread tami = new StockReaderThread("Tami Tan", server, Stock.MICROSOFT);
+        StockReaderThread tim = new StockReaderThread("Tim Seruli", server, Stock.APPLE);
+        StockReaderThread sima = new StockReaderThread("Sima Didas", server, Stock.GOOGLE);
+
+        StockUpdateThread updater = new StockUpdateThread(server);
+
+        tami.start();
+        tim.start();
+        sima.start();
+        updater.start();
+    }
 }

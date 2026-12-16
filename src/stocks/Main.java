@@ -3,6 +3,7 @@ package stocks;
 import stocks.StockServer.Stock;
 
 public class Main {
+    
     public static void main(String[] args) {
         StockServer server = new StockServer();
 
